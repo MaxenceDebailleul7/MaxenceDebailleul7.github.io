@@ -1,556 +1,85 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="fr" class="no-js">
 
 <head>
   <meta charset="utf-8">
-  <meta content="width=device-width, initial-scale=1.0" name="viewport">
-  <title>Administrer - Détail de la compétence</title>
-  <meta name="description" content="Compétence Administrer les réseaux et l'internet - Portfolio R&T">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Administrer — Portfolio Maxence Debailleul</title>
+  <meta name="description" content="Compétence Administrer les réseaux et l’Internet — apprentissages critiques, analyse réflexive et traces.">
+  <meta name="theme-color" content="#f5f7fa" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#090d16" media="(prefers-color-scheme: dark)">
 
-  <link href="assets/img/logo.png" rel="icon">
-  <link href="assets/img/logo.png" rel="apple-touch-icon">
+  <script>(function () { try { var t = localStorage.getItem("theme"); if (t) document.documentElement.setAttribute("data-theme", t); } catch (e) {} })();</script>
 
-  <link href="https://fonts.googleapis.com" rel="preconnect">
-  <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin>
-  <link
-    href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&family=Ubuntu:ital,wght@0,300;0,400;0,500;0,700;1,300;1,400;1,500;1,700&display=swap"
-    rel="stylesheet">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/img/logo.png">
 
-  <link href="assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
   <link href="assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
-  <link href="assets/vendor/aos/aos.css" rel="stylesheet">
-  <link href="assets/vendor/glightbox/css/glightbox.min.css" rel="stylesheet">
-  <link href="assets/vendor/swiper/swiper-bundle.min.css" rel="stylesheet">
-
-  <link href="assets/css/main.css" rel="stylesheet">
+  <link href="assets/css/style.css" rel="stylesheet">
 </head>
 
-<body class="portfolio-details-page">
+<!-- Le contenu de cette page est généré à partir de assets/js/data.js (compétence « administrer »). -->
+<body data-competence="administrer">
+  <a class="skip-link" href="#main">Aller au contenu</a>
 
-  <header id="header" class="header dark-background d-flex flex-column justify-content-center">
-    <i class="header-toggle d-xl-none bi bi-list"></i>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="Maxence Debailleul — accueil">
+        <span class="brand-mark">MD</span>
+        <span class="brand-name">Maxence Debailleul</span>
+      </a>
 
-    <div class="header-container d-flex flex-column align-items-start">
-      <nav id="navmenu" class="navmenu">
-        <ul>
-          <li><a href="index.html#hero"><i class="bi bi-house navicon"></i>Accueil</a></li>
-          <li><a href="index.html#about"><i class="bi bi-person navicon"></i> À propos</a></li>
-          <li><a href="index.html#resume"><i class="bi bi-file-earmark-text navicon"></i> CV</a></li>
-          <li><a href="index.html#portfolio" class="active"><i class="bi bi-hdd-network navicon"></i> Portfolio R&T</a></li>
-        </ul>
+      <nav class="nav" id="nav" aria-label="Navigation principale">
+        <a href="index.html#about">À propos</a>
+        <a href="index.html#parcours">Parcours</a>
+        <a href="index.html#competences" class="is-active">Compétences</a>
+        <a href="index.html#contact">Contact</a>
       </nav>
 
-      <div class="social-links text-center">
-        <a href="https://github.com/MaxenceDebailleul7" target="_blank" class="github"><i class="bi bi-github"></i></a>
-        <a href="https://www.linkedin.com/in/maxence-debailleul-b093b238b/" target="_blank" class="linkedin"><i class="bi bi-linkedin"></i></a>
+      <div class="header-actions">
+        <button class="icon-btn theme-toggle" type="button" aria-label="Changer de thème (clair / sombre)" title="Thème clair / sombre">
+          <i class="bi bi-moon-stars"></i><i class="bi bi-sun"></i>
+        </button>
+        <button class="icon-btn menu-toggle" type="button" aria-label="Ouvrir le menu" aria-controls="nav" aria-expanded="false">
+          <i class="bi bi-list"></i>
+        </button>
       </div>
     </div>
   </header>
 
-  <main class="main">
-
-    <div class="page-title dark-background">
-      <div class="container d-lg-flex justify-content-between align-items-center">
-        <h1>Administrer les réseaux et l'internet</h1>
-        <nav class="breadcrumbs">
-          <ol>
-            <li><a href="index.html">Accueil</a></li>
-            <li><a href="index.html#portfolio">Portfolio</a></li>
-            <li class="current">Administrer</li>
-          </ol>
-        </nav>
-      </div>
-    </div>
-
-    <section class="competence-details section">
-      <div class="container" data-aos="fade-up">
-
-        <a href="index.html#portfolio" class="back-link">
-          <i class="bi bi-arrow-left"></i> Retour au portfolio
-        </a>
-
-        <!-- Principes de mise en œuvre -->
-        <div class="competence-intro mb-5" data-aos="fade-up" data-aos-delay="50">
-          <ul class="principes">
-            <li><i class="bi bi-check2-circle"></i> En choisissant les solutions et technologies réseaux adaptées.</li>
-            <li><i class="bi bi-check2-circle"></i> En respectant les principes fondamentaux de la sécurité informatique.</li>
-            <li><i class="bi bi-check2-circle"></i> En utilisant une approche rigoureuse pour la résolution des dysfonctionnements.</li>
-            <li><i class="bi bi-check2-circle"></i> En respectant les règles métiers.</li>
-            <li><i class="bi bi-check2-circle"></i> En assurant une veille technologique.</li>
-          </ul>
-        </div>
-
-        <!-- Apprentissages critiques avec projets -->
-        <h3 class="competence-section-title" data-aos="fade-up">Apprentissages critiques</h3>
-
-        <div class="ac-year-header" data-aos="fade-up">
-          <span class="ac-year-label"><i class="bi bi-check-circle-fill"></i> Année 1</span>
-          <div class="ac-year-line"></div>
-        </div>
-
-        <div class="ac-block" data-aos="fade-up" data-aos-delay="50">
-          <div class="ac-block-header">
-            <span class="ac-number">AC11.01</span>
-            <p>Maîtriser les lois fondamentales de l'électricité afin d'intervenir sur des équipements de réseaux et de télécommunication.</p>
-          </div>
-          <div class="ac-block-projects">
-            <div class="row gy-3">
-              <div class="col-12">
-                <div class="ac-reflexif">
-                  <div class="reflexif-item">
-                    <span class="reflexif-label"><i class="bi bi-pencil"></i> Ce que j'ai fait</span>
-                    <p>J'ai appris les bases de l'électricité : comment fonctionne le courant, comment mesurer une tension ou une résistance avec des appareils de mesure, et comment analyser de petits circuits électriques.</p>
-                  </div>
-                  <div class="reflexif-item">
-                    <span class="reflexif-label"><i class="bi bi-lightbulb"></i> Pourquoi je l'ai fait</span>
-                    <p>Tous les équipements informatiques fonctionnent grâce à l'électricité. Comprendre ces bases permet d'intervenir dessus sans risque et de comprendre pourquoi un appareil ne s'allume plus.</p>
-                  </div>
-                  <div class="reflexif-item">
-                    <span class="reflexif-label"><i class="bi bi-tools"></i> Comment je l'ai fait</span>
-                    <p>En cours et en TP avec le module R1.04, en manipulant des appareils de mesure et en réalisant des petits montages électriques pour vérifier les formules vues en cours.</p>
-                  </div>
-                  <div class="reflexif-item">
-                    <span class="reflexif-label"><i class="bi bi-exclamation-triangle"></i> Mes difficultés</span>
-                    <p>Lire correctement les appareils de mesure et comprendre pourquoi les résultats ne correspondaient pas toujours aux calculs théoriques m'a demandé plusieurs essais.</p>
-                  </div>
-                  <div class="reflexif-item">
-                    <span class="reflexif-label"><i class="bi bi-mortarboard"></i> Ce que j'en ai appris</span>
-                    <p>J'ai compris le lien entre les grandeurs électriques et le fonctionnement concret d'un équipement, ce qui me sera utile pour diagnostiquer une panne d'alimentation.</p>
-                  </div>
-                  <div class="reflexif-item">
-                    <span class="reflexif-label"><i class="bi bi-arrow-clockwise"></i> Ce que je ferais autrement</span>
-                    <p>Je prendrais plus de temps à bien lire les schémas avant de brancher quoi que ce soit, pour éviter les erreurs de câblage.</p>
-                  </div></div>
-                  </div>
-                </div>
-              </div>
-<div class="trace-section">
-                    <div class="trace-section-header">
-                      <i class="bi bi-paperclip"></i> Traces / Documents
-                    </div>
-                    <div class="trace-pill">
-                      <div class="trace-pill-left">
-                        <i class="bi bi-file-earmark-pdf trace-pill-icon"></i>
-                        <div class="trace-pill-text">
-                          <span class="trace-pill-meta">Cours R104</span>
-                          <span class="trace-pill-label">Lois fondamentales de l'électricité</span>
-                        </div>
-                      </div>
-                      <button class="trace-pill-btn" onclick="openLightboxPdf('assets/traces/AC11.01_cours_electricite_R104.pdf')">
-                        <i class="bi bi-arrows-fullscreen"></i> Ouvrir
-                      </button>
-                    </div>
-                  </div>
-        </div>
-
-        <div class="ac-block" data-aos="fade-up" data-aos-delay="60">
-          <div class="ac-block-header">
-            <span class="ac-number">AC11.02</span>
-            <p>Comprendre l'architecture et les fondements des systèmes numériques, les principes du codage de l'information, des communications et de l'Internet.</p>
-          </div>
-          <div class="ac-block-projects">
-            <div class="row gy-3">
-              <div class="col-12">
-                <div class="ac-reflexif">
-                  <div class="reflexif-item">
-                    <span class="reflexif-label"><i class="bi bi-pencil"></i> Ce que j'ai fait</span>
-                    <p>J'ai découvert comment les ordinateurs communiquent entre eux : comment l'information est transformée en 0 et en 1, comment les données voyagent d'un appareil à un autre, et quels sont les protocoles qui organisent ces échanges.</p>
-                  </div>
-                  <div class="reflexif-item">
-                    <span class="reflexif-label"><i class="bi bi-lightbulb"></i> Pourquoi je l'ai fait</span>
-                    <p>Pour travailler dans les réseaux, il faut d'abord comprendre comment fonctionne Internet et les réseaux d'entreprise. C'est la base sur laquelle tout le reste s'appuie.</p>
-                  </div>
-                  <div class="reflexif-item">
-                    <span class="reflexif-label"><i class="bi bi-tools"></i> Comment je l'ai fait</span>
-                    <p>Via les modules R1.02 et R1.06, avec des exercices de conversion de nombres (binaire, hexadécimal) et des analyses de communications réseau avec le logiciel Wireshark.</p>
-                  </div>
-                  <div class="reflexif-item">
-                    <span class="reflexif-label"><i class="bi bi-exclamation-triangle"></i> Mes difficultés</span>
-                    <p>Comprendre les différentes couches qui composent une communication réseau (le modèle OSI) et savoir à quelle couche appartient chaque protocole a nécessité beaucoup de révisions.</p>
-                  </div>
-                  <div class="reflexif-item">
-                    <span class="reflexif-label"><i class="bi bi-mortarboard"></i> Ce que j'en ai appris</span>
-                    <p>J'ai une vision globale du chemin parcouru par une donnée : depuis l'application sur l'écran jusqu'au câble physique, en passant par tous les intermédiaires.</p>
-                  </div>
-                  <div class="reflexif-item">
-                    <span class="reflexif-label"><i class="bi bi-arrow-clockwise"></i> Ce que je ferais autrement</span>
-                    <p>Je ferais plus d'analyses concrètes dès le début avec Wireshark pour relier la théorie à ce qu'on voit vraiment sur le réseau.</p>
-                  </div></div>
-                  </div>
-                </div>
-              </div>
-<div class="trace-section">
-                    <div class="trace-section-header">
-                      <i class="bi bi-paperclip"></i> Traces / Documents
-                    </div>
-                    <div class="trace-pill">
-                      <div class="trace-pill-left">
-                        <i class="bi bi-file-earmark-pdf trace-pill-icon"></i>
-                        <div class="trace-pill-text">
-                          <span class="trace-pill-meta">TD R102</span>
-                          <span class="trace-pill-label">Câblage et protocoles réseau</span>
-                        </div>
-                      </div>
-                      <button class="trace-pill-btn" onclick="openLightboxPdf('assets/traces/AC11.02_TD_R102_cablage_protocoles.pdf')">
-                        <i class="bi bi-arrows-fullscreen"></i> Ouvrir
-                      </button>
-                    </div>
-                  </div>
-        </div>
-
-        <div class="ac-block" data-aos="fade-up" data-aos-delay="70">
-          <div class="ac-block-header">
-            <span class="ac-number">AC11.03</span>
-            <p>Configurer les fonctions de base du réseau local.</p>
-          </div>
-          <div class="ac-block-projects">
-            <div class="row gy-3">
-              <div class="col-12">
-                <div class="ac-reflexif">
-                  <div class="reflexif-item">
-                    <span class="reflexif-label"><i class="bi bi-pencil"></i> Ce que j'ai fait</span>
-                    <p>J'ai configuré des équipements réseau (switchs et routeurs Cisco) pour faire communiquer des ordinateurs entre eux. J'ai tapé des commandes pour leur donner des adresses, créer des réseaux séparés et définir les chemins que les données doivent emprunter.</p>
-                  </div>
-                  <div class="reflexif-item">
-                    <span class="reflexif-label"><i class="bi bi-lightbulb"></i> Pourquoi je l'ai fait</span>
-                    <p>Dans une entreprise, quelqu'un doit configurer tous les équipements réseau pour que les employés puissent se connecter. C'est exactement le cœur du métier d'administrateur réseau.</p>
-                  </div>
-                  <div class="reflexif-item">
-                    <span class="reflexif-label"><i class="bi bi-tools"></i> Comment je l'ai fait</span>
-                    <p>En TP avec les modules R1.03 et R2.01, sur un logiciel de simulation (Cisco Packet Tracer) qui permet de reproduire un réseau d'entreprise sans matériel réel.</p>
-                  </div>
-                  <div class="reflexif-item">
-                    <span class="reflexif-label"><i class="bi bi-exclamation-triangle"></i> Mes difficultés</span>
-                    <p>Les commandes à taper sont très précises : une seule erreur et ça ne fonctionne pas. J'ai dû apprendre à bien vérifier ma configuration après chaque étape.</p>
-                  </div>
-                  <div class="reflexif-item">
-                    <span class="reflexif-label"><i class="bi bi-mortarboard"></i> Ce que j'en ai appris</span>
-                    <p>J'ai développé une méthode rigoureuse : tester après chaque modification et sauvegarder la configuration pour ne pas tout perdre en cas de redémarrage.</p>
-                  </div>
-                  <div class="reflexif-item">
-                    <span class="reflexif-label"><i class="bi bi-arrow-clockwise"></i> Ce que je ferais autrement</span>
-                    <p>Je dessinerais toujours le schéma du réseau avec les adresses avant de commencer à configurer, pour avoir une vue d'ensemble claire.</p>
-                  </div></div>
-                  </div>
-                </div>
-              </div>
-<div class="trace-section">
-                    <div class="trace-section-header">
-                      <i class="bi bi-paperclip"></i> Traces / Documents
-                    </div>
-                    <div class="trace-pill">
-                      <div class="trace-pill-left">
-                        <i class="bi bi-file-earmark-pdf trace-pill-icon"></i>
-                        <div class="trace-pill-text">
-                          <span class="trace-pill-meta">Compte-rendu TP R201</span>
-                          <span class="trace-pill-label">Switchs et routeurs Cisco</span>
-                        </div>
-                      </div>
-                      <button class="trace-pill-btn" onclick="openLightboxPdf('assets/traces/AC11.03_CR_TP_R201_switchs_routeurs.pdf')">
-                        <i class="bi bi-arrows-fullscreen"></i> Ouvrir
-                      </button>
-                    </div>
-                    <div class="trace-pill">
-                      <div class="trace-pill-left">
-                        <i class="bi bi-image trace-pill-icon"></i>
-                        <div class="trace-pill-text">
-                          <span class="trace-pill-meta">Capture</span>
-                          <span class="trace-pill-label">Topologie Packet Tracer</span>
-                        </div>
-                      </div>
-                      <button class="trace-pill-btn" onclick="openLightboxImg('assets/traces/AC11.03_topologie_packet_tracer.png')">
-                        <i class="bi bi-arrows-fullscreen"></i> Ouvrir
-                      </button>
-                    </div>
-                  </div>
-        </div>
-
-        <div class="ac-block" data-aos="fade-up" data-aos-delay="80">
-          <div class="ac-block-header">
-            <span class="ac-number">AC11.04</span>
-            <p>Maîtriser les rôles et les principes fondamentaux des systèmes d’exploitation afin d’interagir avec ceux-ci pour la configuration et l’administration des réseaux et services fournis.</p>
-          </div>
-          <div class="ac-block-projects">
-            <div class="row gy-3">
-              <div class="col-12">
-                <div class="ac-reflexif">
-                  <div class="reflexif-item">
-                    <span class="reflexif-label"><i class="bi bi-pencil"></i> Ce que j’ai fait</span>
-                    <p>J'ai pris en main Linux (Ubuntu) en ligne de commande via VirtualBox : installation depuis ISO, gestion des fichiers et permissions, configuration réseau, installation de services, et administration de machines virtuelles (snapshots, disques VDI, dossiers partagés).</p>
-                  </div>
-                  <div class="reflexif-item">
-                    <span class="reflexif-label"><i class="bi bi-lightbulb"></i> Pourquoi je l’ai fait</span>
-                    <p>La grande majorité des serveurs et équipements réseau tournent sous Linux. Maîtriser la ligne de commande Linux est indispensable pour administrer une infrastructure professionnelle.</p>
-                  </div>
-                  <div class="reflexif-item">
-                    <span class="reflexif-label"><i class="bi bi-tools"></i> Comment je l’ai fait</span>
-                    <p>Via les TPs R1.08 (Base des systèmes d'exploitation) et R2.02 (Administration système et virtualisation) : installation Ubuntu dans VirtualBox, commandes bash, gestion des permissions chmod/chown, configuration du proxy IUT, et redimensionnement de disques avec GParted.</p>
-                  </div>
-                  <div class="reflexif-item">
-                    <span class="reflexif-label"><i class="bi bi-exclamation-triangle"></i> Mes difficultés</span>
-                    <p>Venir d'un environnement Windows et devoir tout faire en ligne de commande sans interface graphique a été déroutant au début.</p>
-                  </div>
-                  <div class="reflexif-item">
-                    <span class="reflexif-label"><i class="bi bi-mortarboard"></i> Ce que j’en ai appris</span>
-                    <p>J'ai acquis une autonomie réelle en ligne de commande Linux et compris le fonctionnement des VMs (disques dynamiques, snapshots), ce qui est directement applicable en administration système.</p>
-                  </div>
-                  <div class="reflexif-item">
-                    <span class="reflexif-label"><i class="bi bi-arrow-clockwise"></i> Ce que je ferais autrement</span>
-                    <p>Je noterais toutes les commandes utilisées au fur et à mesure pour constituer un guide personnel réutilisable.</p>
-                  </div></div>
-                  </div>
-                </div>
-              </div>
-<div class="trace-section">
-                    <div class="trace-section-header">
-                      <i class="bi bi-paperclip"></i> Traces / Documents
-                    </div>
-                    <div class="trace-pill">
-                      <div class="trace-pill-left">
-                        <i class="bi bi-file-earmark-pdf trace-pill-icon"></i>
-                        <div class="trace-pill-text">
-                          <span class="trace-pill-meta">Compte-rendu TP</span>
-                          <span class="trace-pill-label">VirtualBox et administration Linux</span>
-                        </div>
-                      </div>
-                      <button class="trace-pill-btn" onclick="openLightboxPdf('assets/traces/AC11.04_CR_TP_VirtualBox_Linux.pdf')">
-                        <i class="bi bi-arrows-fullscreen"></i> Ouvrir
-                      </button>
-                    </div>
-                  </div>
-        </div>
-
-        <div class="ac-block" data-aos="fade-up" data-aos-delay="90">
-          <div class="ac-block-header">
-            <span class="ac-number">AC11.05</span>
-            <p>Identifier les dysfonctionnements du réseau local et savoir les signaler.</p>
-          </div>
-          <div class="ac-block-projects">
-            <div class="row gy-3">
-              <div class="col-12">
-                <div class="ac-reflexif">
-                  <div class="reflexif-item">
-                    <span class="reflexif-label"><i class="bi bi-pencil"></i> Ce que j'ai fait</span>
-                    <p>J'ai appris à trouver l'origine d'une panne réseau : quand deux ordinateurs n'arrivent plus à communiquer, j'ai suivi une méthode étape par étape pour identifier si le problème venait du câble, de la configuration, ou du service concerné.</p>
-                  </div>
-                  <div class="reflexif-item">
-                    <span class="reflexif-label"><i class="bi bi-lightbulb"></i> Pourquoi je l'ai fait</span>
-                    <p>Dans une entreprise, quand Internet ne fonctionne plus ou qu'un service est inaccessible, quelqu'un doit trouver rapidement d'où vient le problème. Plus on est méthodique, plus on va vite.</p>
-                  </div>
-                  <div class="reflexif-item">
-                    <span class="reflexif-label"><i class="bi bi-tools"></i> Comment je l'ai fait</span>
-                    <p>En TP avec R1.03 et R2.01, sur des réseaux volontairement en panne dans Cisco Packet Tracer, en utilisant des commandes de diagnostic comme ping et traceroute.</p>
-                  </div>
-                  <div class="reflexif-item">
-                    <span class="reflexif-label"><i class="bi bi-exclamation-triangle"></i> Mes difficultés</span>
-                    <p>Apprendre à ne pas sauter directement à une conclusion et à vérifier chaque hypothèse dans l'ordre demande beaucoup de rigueur.</p>
-                  </div>
-                  <div class="reflexif-item">
-                    <span class="reflexif-label"><i class="bi bi-mortarboard"></i> Ce que j'en ai appris</span>
-                    <p>J'ai développé un réflexe : toujours commencer par vérifier le plus simple (le câble, l'adresse IP) avant de chercher une cause complexe.</p>
-                  </div>
-                  <div class="reflexif-item">
-                    <span class="reflexif-label"><i class="bi bi-arrow-clockwise"></i> Ce que je ferais autrement</span>
-                    <p>Je noterais chaque panne rencontrée et sa solution pour construire une base de connaissance utile à l'avenir.</p>
-                  </div></div>
-                  </div>
-                </div>
-              </div>
-<div class="trace-section">
-                    <div class="trace-section-header">
-                      <i class="bi bi-paperclip"></i> Traces / Documents
-                    </div>
-                    <div class="trace-pill">
-                      <div class="trace-pill-left">
-                        <i class="bi bi-file-earmark-pdf trace-pill-icon"></i>
-                        <div class="trace-pill-text">
-                          <span class="trace-pill-meta">Compte-rendu TP</span>
-                          <span class="trace-pill-label">Administration Windows Server</span>
-                        </div>
-                      </div>
-                      <button class="trace-pill-btn" onclick="openLightboxPdf('assets/traces/AC11.05_CR_TP_administration_Windows.pdf')">
-                        <i class="bi bi-arrows-fullscreen"></i> Ouvrir
-                      </button>
-                    </div>
-                  </div>
-        </div>
-
-        <div class="ac-block" data-aos="fade-up" data-aos-delay="100">
-          <div class="ac-block-header">
-            <span class="ac-number">AC11.06</span>
-            <p>Installer un poste client, expliquer la procédure mise en place.</p>
-          </div>
-          <div class="ac-block-projects">
-            <div class="row gy-3">
-              <div class="col-12">
-                <div class="ac-reflexif">
-                  <div class="reflexif-item">
-                    <span class="reflexif-label"><i class="bi bi-pencil"></i> Ce que j'ai fait</span>
-                    <p>J'ai installé et configuré un système d'exploitation Linux sur une machine virtuelle en partant de zéro, et j'ai rédigé une procédure pour que n'importe qui puisse reproduire les mêmes étapes.</p>
-                  </div>
-                  <div class="reflexif-item">
-                    <span class="reflexif-label"><i class="bi bi-lightbulb"></i> Pourquoi je l'ai fait</span>
-                    <p>En entreprise, on installe régulièrement de nouveaux postes ou serveurs. Savoir le faire de façon propre et documentée est une compétence de base.</p>
-                  </div>
-                  <div class="reflexif-item">
-                    <span class="reflexif-label"><i class="bi bi-tools"></i> Comment je l'ai fait</span>
-                    <p>Via les TPs R1.08 et R2.02 sur VirtualBox, en suivant un processus complet : installation depuis un fichier ISO, configuration du réseau et rédaction d'une procédure pas à pas.</p>
-                  </div>
-                  <div class="reflexif-item">
-                    <span class="reflexif-label"><i class="bi bi-exclamation-triangle"></i> Mes difficultés</span>
-                    <p>Configurer l'accès à Internet depuis la machine virtuelle via le proxy de l'IUT a demandé plusieurs manipulations avant de fonctionner.</p>
-                  </div>
-                  <div class="reflexif-item">
-                    <span class="reflexif-label"><i class="bi bi-mortarboard"></i> Ce que j'en ai appris</span>
-                    <p>J'ai compris l'importance d'une procédure écrite claire : elle permet à quelqu'un d'autre de refaire exactement la même installation sans avoir à demander de l'aide.</p>
-                  </div>
-                  <div class="reflexif-item">
-                    <span class="reflexif-label"><i class="bi bi-arrow-clockwise"></i> Ce que je ferais autrement</span>
-                    <p>Je préparerais une liste de vérification avant l'installation pour ne rien oublier et gagner du temps.</p>
-                  </div></div>
-                  </div>
-                </div>
-              </div>
-<div class="trace-section">
-                    <div class="trace-section-header">
-                      <i class="bi bi-paperclip"></i> Traces / Documents
-                    </div>
-                    <div class="trace-pill">
-                      <div class="trace-pill-left">
-                        <i class="bi bi-file-earmark-pdf trace-pill-icon"></i>
-                        <div class="trace-pill-text">
-                          <span class="trace-pill-meta">Compte-rendu TP</span>
-                          <span class="trace-pill-label">Installation et configuration poste client</span>
-                        </div>
-                      </div>
-                      <button class="trace-pill-btn" onclick="openLightboxPdf('assets/traces/AC11.06_CR_TP_installation_poste_client.pdf')">
-                        <i class="bi bi-arrows-fullscreen"></i> Ouvrir
-                      </button>
-                    </div>
-                  </div>
-        </div>
-
-        <!-- Année 2 verrouillée -->
-        <div class="ac-year-header" data-aos="fade-up">
-          <span class="ac-year-label ac-year-label--pending"><i class="bi bi-lock-fill"></i> Année 2</span>
-          <div class="ac-year-line"></div>
-        </div>
-
-        <div class="ac-block ac-block--locked" data-aos="fade-up" data-aos-delay="50">
-          <div class="ac-block-header">
-            <span class="ac-number">AC21.01</span>
-            <p>Configurer et dépanner les équipements d'infrastructure du réseau local.</p>
-          </div>
-          <div class="ac-lock-info"><i class="bi bi-lock"></i> Disponible en 2ème année</div>
-        </div>
-
-        <div class="ac-block ac-block--locked" data-aos="fade-up" data-aos-delay="60">
-          <div class="ac-block-header">
-            <span class="ac-number">AC21.02</span>
-            <p>Configurer un accès internet sécurisé et une DMZ.</p>
-          </div>
-          <div class="ac-lock-info"><i class="bi bi-lock"></i> Disponible en 2ème année</div>
-        </div>
-
-        <div class="ac-block ac-block--locked" data-aos="fade-up" data-aos-delay="70">
-          <div class="ac-block-header">
-            <span class="ac-number">AC21.03</span>
-            <p>Déployer des cœurs de réseau locaux virtualisés.</p>
-          </div>
-          <div class="ac-lock-info"><i class="bi bi-lock"></i> Disponible en 2ème année</div>
-        </div>
-
-        <div class="ac-block ac-block--locked" data-aos="fade-up" data-aos-delay="80">
-          <div class="ac-block-header">
-            <span class="ac-number">AC21.04</span>
-            <p>Maîtriser les fondamentaux des réseaux d'opérateurs.</p>
-          </div>
-          <div class="ac-lock-info"><i class="bi bi-lock"></i> Disponible en 2ème année</div>
-        </div>
-
-        <div class="ac-block ac-block--locked" data-aos="fade-up" data-aos-delay="90">
-          <div class="ac-block-header">
-            <span class="ac-number">AC21.05</span>
-            <p>Identifier les dysfonctionnements d'un réseau opérateur.</p>
-          </div>
-          <div class="ac-lock-info"><i class="bi bi-lock"></i> Disponible en 2ème année</div>
-        </div>
-
-        <!-- Année 3 verrouillée -->
-        <div class="ac-year-header" data-aos="fade-up">
-          <span class="ac-year-label ac-year-label--pending"><i class="bi bi-lock-fill"></i> Année 3</span>
-          <div class="ac-year-line"></div>
-        </div>
-
-        <div class="ac-block ac-block--locked" data-aos="fade-up" data-aos-delay="50">
-          <div class="ac-block-header">
-            <span class="ac-number">AC31.01</span>
-            <p>Concevoir un réseau local selon les besoins d'une organisation.</p>
-          </div>
-          <div class="ac-lock-info"><i class="bi bi-lock"></i> Disponible en 3ème année</div>
-        </div>
-
-        <div class="ac-block ac-block--locked" data-aos="fade-up" data-aos-delay="60">
-          <div class="ac-block-header">
-            <span class="ac-number">AC31.02</span>
-            <p>Concevoir un réseau d'opérateurs.</p>
-          </div>
-          <div class="ac-lock-info"><i class="bi bi-lock"></i> Disponible en 3ème année</div>
-        </div>
-
-        <div class="ac-block ac-block--locked" data-aos="fade-up" data-aos-delay="70">
-          <div class="ac-block-header">
-            <span class="ac-number">AC31.03</span>
-            <p>Administrer et superviser des services réseau avancés.</p>
-          </div>
-          <div class="ac-lock-info"><i class="bi bi-lock"></i> Disponible en 3ème année</div>
-        </div>
-
-      </div>
+  <main id="main">
+    <section class="comp-hero" id="comp-hero">
+      <div class="container"><h1>Administrer</h1></div>
     </section>
 
+    <div class="container comp-layout">
+      <aside class="comp-aside" id="comp-aside" aria-label="Référentiel de la compétence"></aside>
+
+      <div>
+        <div class="year-tabs" id="year-tabs" role="tablist" aria-label="Années de BUT"></div>
+        <div id="year-panel" role="tabpanel" tabindex="-1"></div>
+        <nav class="comp-pager" id="comp-pager" aria-label="Autres compétences"></nav>
+      </div>
+    </div>
   </main>
 
-  <footer id="footer" class="footer position-relative">
-    <div class="container">
-      <div class="copyright text-center">
-        <p>© Copyright <strong><span>Maxence Debailleul</span></strong>. Tous droits réservés</p>
-      </div>
-      <div class="credits">
-        <a href="credits.html">Mentions Légales</a> |
-        Designed by <a href="https://bootstrapmade.com/">BootstrapMade</a>
-      </div>
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>© <span data-year-now>2026</span> Maxence Debailleul · Portfolio BUT R&amp;T</p>
+      <nav aria-label="Liens de bas de page">
+        <a href="index.html#competences">Toutes les compétences</a>
+        <a href="credits.html">Mentions légales</a>
+      </nav>
     </div>
   </footer>
 
-  <a href="#" id="scroll-top" class="scroll-top d-flex align-items-center justify-content-center"><i class="bi bi-arrow-up-short"></i></a>
+  <button class="to-top" type="button" aria-label="Revenir en haut"><i class="bi bi-arrow-up"></i></button>
 
-  <div id="preloader"></div>
-
-  <script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
-  <script src="assets/vendor/aos/aos.js"></script>
-  <script src="assets/vendor/typed.js/typed.umd.js"></script>
-  <script src="assets/vendor/purecounter/purecounter_vanilla.js"></script>
-  <script src="assets/vendor/waypoints/noframework.waypoints.js"></script>
-  <script src="assets/vendor/isotope-layout/isotope.pkgd.min.js"></script>
-  <script src="assets/vendor/imagesloaded/imagesloaded.pkgd.min.js"></script>
-  <script src="assets/vendor/glightbox/js/glightbox.min.js"></script>
-  <script src="assets/vendor/swiper/swiper-bundle.min.js"></script>
-
-  <script src="assets/js/main.js"></script>
-
-
-  <!-- Lightbox traces -->
-  <div class="trace-lightbox-overlay" id="traceLightbox" onclick="closeLightbox(event)">
-    <button class="trace-lightbox-close" onclick="closeLightbox(event)" title="Fermer">&#x2715;</button>
-    <img id="traceLightboxImg" src="" alt="Trace" style="display:none">
-    <iframe id="traceLightboxPdf" src="" style="display:none;width:90vw;height:90vh;border:none;border-radius:8px;"></iframe>
-  </div>
-  <script>
-    function openLightboxImg(src){var lb=document.getElementById("traceLightbox");document.getElementById("traceLightboxPdf").style.display="none";document.getElementById("traceLightboxPdf").src="";var img=document.getElementById("traceLightboxImg");img.src=src;img.style.display="block";lb.classList.add("active");}
-    function openLightboxPdf(src){var lb=document.getElementById("traceLightbox");document.getElementById("traceLightboxImg").style.display="none";document.getElementById("traceLightboxImg").src="";var pdf=document.getElementById("traceLightboxPdf");pdf.src=src;pdf.style.display="block";lb.classList.add("active");}
-    function closeLightbox(e){if(e.target===document.getElementById("traceLightbox")||e.target.classList.contains("trace-lightbox-close")){document.getElementById("traceLightbox").classList.remove("active");document.getElementById("traceLightboxImg").src="";document.getElementById("traceLightboxPdf").src="";}}
-  </script>
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/app.js"></script>
 </body>
 
 </html>
