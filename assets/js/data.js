@@ -164,43 +164,75 @@ window.PORTFOLIO = {
               reflexif: {
                 fait: "J’ai conçu sur Packet Tracer le réseau d’un campus de plusieurs bâtiments, avec une architecture en 3 niveaux (accès, distribution, cœur) : 8 PC répartis dans les VLAN 10, 20, 50 et 60, des liens trunk, une passerelle redondante avec HSRP et du routage dynamique OSPF, jusqu’à rendre un serveur web accessible depuis tous les postes.",
                 pourquoi: "Un réseau d’entreprise doit rester disponible même quand un équipement tombe en panne. Le routage dynamique et la redondance de passerelle sont la base des réseaux de campus qu’un administrateur réseau doit savoir mettre en place et dépanner.",
-                comment: "En TP de R3.01 (Réseaux de campus), sur Cisco Packet Tracer, en configurant les switchs et les routeurs en ligne de commande, puis en testant l’accès au serveur web depuis chaque poste.",
+                comment: "En TP de R3.01 (Réseaux de campus), sur Cisco Packet Tracer, en configurant les switchs et les routeurs en ligne de commande, puis en testant l’accès au serveur web depuis chaque poste. J’ai ensuite regroupé toutes les commandes et les vérifications dans une fiche de synthèse.",
                 difficultes: "", // À rédiger
                 appris: "", // À rédiger
                 autrement: "", // À rédiger
               },
-              traces: [],
+              traces: [
+                { type: "pdf", fichier: "assets/traces/AC21.01_fiche_synthese_R301_campus_QoS_WiFi.pdf", categorie: "Fiche de synthèse R3.01", titre: "Réseau de campus, QoS et WiFi : commandes et vérifications" },
+              ],
             },
             {
               code: "AC21.02",
               titre: "Configurer et expliquer une politique simple de QoS et les fonctions de base de la sécurité d’un réseau",
-              reflexif: null,
-              traces: [],
+              reflexif: {
+                fait: "J’ai mis en place une politique de QoS : marquage du trafic d’un bâtiment en IP Precedence 5 sur un routeur (class-map, policy-map, service-policy), réservation de 20 % de la bande passante pour ce trafic sur le routeur de sortie vers Internet, et marquage du trafic HTTP en DSCP. J’ai aussi sécurisé des réseaux WiFi sur du matériel Cisco réel : une borne autonome C887VAW en WPA2-PSK avec un filtrage par adresses MAC, puis un WiFi centralisé avec un contrôleur Cisco 2504 (un WLAN ouvert et un WLAN en WPA2). Enfin, j’ai capturé des trames 802.11 avec Wireshark en mode monitor pour observer la connexion d’un client.",
+                pourquoi: "Sur un réseau partagé, tous les flux n’ont pas la même importance : la QoS permet de garantir de la bande passante au trafic prioritaire. Un réseau sans fil mal protégé est, lui, une porte d’entrée directe sur le réseau de l’entreprise.",
+                comment: "En TP de R3.01 : la QoS sur Cisco Packet Tracer, en vérifiant le marquage des paquets en mode simulation ; le WiFi sur les routeurs et le contrôleur de la salle, configurés en console (minicom) puis par l’interface web.",
+                difficultes: "", // À rédiger
+                appris: "", // À rédiger
+                autrement: "", // À rédiger
+              },
+              traces: [
+                { type: "pdf", fichier: "assets/traces/AC21.01_fiche_synthese_R301_campus_QoS_WiFi.pdf", categorie: "Fiche de synthèse R3.01", titre: "QoS (partie 2) et WiFi autonome / centralisé (parties 3 et 4)" },
+              ],
             },
             {
               code: "AC21.03",
               titre: "Déployer des postes clients et des solutions virtualisées adaptées à une situation donnée",
-              reflexif: null,
-              traces: [],
+              reflexif: {
+                fait: "J’ai créé un domaine Active Directory (adlab.test) : une VM Windows Server 2016 promue contrôleur de domaine avec le rôle DNS, puis deux postes Windows 10 joints au domaine. J’ai exploré l’annuaire (OU, groupes, SID, schéma, requêtes LDAP avec ldp.exe), ajouté un attribut au schéma, et créé des utilisateurs avec PowerShell. J’ai aussi limité à 0 le nombre de machines qu’un simple utilisateur peut joindre au domaine (ms-DS-MachineAccountQuota).",
+                pourquoi: "En entreprise, les comptes et les postes sont gérés de façon centralisée : avec Active Directory, un utilisateur peut ouvrir sa session sur n’importe quel poste et l’administrateur gère les droits à un seul endroit.",
+                comment: "En TP, sur des machines virtuelles VirtualBox reliées par un réseau interne : Windows Server pour le contrôleur de domaine, Windows 10 pour les postes clients.",
+                difficultes: "Au début, le poste client ne joignait pas le contrôleur : les deux VM n’étaient pas sur le même réseau interne dans VirtualBox. Ensuite, le poste ne s’enregistrait pas dans le DNS du domaine, car son suffixe DNS était resté celui de l’image de la fac (univ-artois.fr). Enfin, l’activation d’un compte a été refusée parce que son mot de passe contenait le nom de l’utilisateur, ce que la règle de complexité interdit.",
+                appris: "", // À rédiger
+                autrement: "", // À rédiger
+              },
+              traces: [
+                { type: "pdf", fichier: "assets/traces/AC21.03_CR_TP_Active_Directory.pdf", categorie: "Compte-rendu TP", titre: "Active Directory : création du domaine adlab.test" },
+              ],
             },
             {
               code: "AC21.04",
               titre: "Déployer des services réseaux avancés",
               reflexif: {
-                fait: "J’ai mis en place un service DNS complet : un serveur DNS cache, une zone directe et une zone inverse, ainsi qu’un serveur web associé à un nom de domaine. J’ai validé le fonctionnement par des tests de résolution et des captures réseau.",
-                pourquoi: "Le DNS est un service dont dépendent presque tous les autres : sans lui, les utilisateurs ne peuvent plus joindre les sites ni les serveurs par leur nom. C’est un service réseau incontournable en entreprise comme chez un opérateur.",
-                comment: "En TP de R3.03 (Services réseaux avancés), en configurant le serveur puis en vérifiant ses réponses et en observant les échanges DNS dans des captures réseau.",
-                difficultes: "", // À rédiger
+                fait: "J’ai mis en place un service DNS complet avec BIND9 : un serveur DNS cache, une zone directe et une zone inverse pour le domaine monDomaine.lan, et deux sites web Apache (hôtes virtuels) associés à des noms de ce domaine. J’ai ensuite ajouté un service de messagerie au même domaine : enregistrement MX, serveur SMTP Postfix avec stockage en Maildir, serveurs IMAP et POP3 avec Dovecot, puis un client Thunderbird.",
+                pourquoi: "Le DNS est un service dont dépendent presque tous les autres : sans lui, les utilisateurs ne peuvent plus joindre les sites ni les serveurs par leur nom. La messagerie, elle, s’appuie directement sur le DNS (enregistrement MX). Ce sont des services incontournables en entreprise comme chez un opérateur.",
+                comment: "En TP de R3.03 (Services réseaux avancés), sur des VM Ubuntu. J’ai vérifié le cache et les zones avec dig et nslookup, puis j’ai testé les protocoles de messagerie à la main en telnet (SMTP sur le port 25, IMAP sur le 143, POP3 sur le 110) avant de configurer le client.",
+                difficultes: "Postfix utilisait par défaut un mauvais nom d’hôte, que j’ai dû corriger. Le paquet « imap » prévu par le sujet n’existe plus sur les versions récentes d’Ubuntu : je l’ai remplacé par Dovecot. Enfin, Dovecot refusait l’authentification en clair : je l’ai autorisée temporairement pour pouvoir faire les tests en telnet.",
                 appris: "", // À rédiger
                 autrement: "", // À rédiger
               },
-              traces: [],
+              traces: [
+                { type: "pdf", fichier: "assets/traces/AC21.04_CR_TP2_R303_messagerie.pdf", categorie: "Compte-rendu TP2 R3.03", titre: "Serveur de messagerie : Postfix, Dovecot (IMAP / POP3)" },
+              ],
             },
             {
               code: "AC21.05",
               titre: "Identifier les réseaux opérateurs et l’architecture d’Internet",
-              reflexif: null,
-              traces: [],
+              reflexif: {
+                fait: "J’ai étudié comment les réseaux s’interconnectent sur Internet. Avec BGP, j’ai placé chaque routeur dans son propre système autonome (AS) et observé comment un préfixe se propage d’un AS à l’autre, avec l’AS_PATH qui garde la trace des AS traversés et empêche les boucles. Avec MPLS, j’ai reproduit le cœur de réseau d’un opérateur : routeurs de cœur (P), routeurs de bordure (PE) et routeurs des clients (CE).",
+                pourquoi: "Internet n’est pas un seul réseau, mais des milliers de réseaux d’opérateurs reliés entre eux. Pour travailler chez un opérateur, il faut comprendre comment ces réseaux s’échangent leurs routes et comment un opérateur organise son propre réseau.",
+                comment: "En TP, sur GNS3 avec des routeurs Cisco : un TP sur BGP (eBGP et iBGP) et un TP sur MPLS, en analysant les tables BGP, les tables de labels et des traceroutes.",
+                difficultes: "", // À rédiger
+                appris: "", // À rédiger
+                autrement: "", // À rédiger
+              },
+              traces: [
+                { type: "pdf", fichier: "assets/traces/AC24.04_CR_TP1_BGP.pdf", categorie: "Compte-rendu TP1", titre: "Border Gateway Protocol (BGP)" },
+                { type: "pdf", fichier: "assets/traces/AC22.03_CR_TP2_MPLS_VPN.pdf", categorie: "Compte-rendu TP2 R3.02", titre: "Backbone MPLS et VPN clients" },
+              ],
             },
             {
               code: "AC21.06",
@@ -367,7 +399,15 @@ window.PORTFOLIO = {
             {
               code: "AC22.01",
               titre: "Déployer et caractériser des systèmes de transmissions complexes",
-              reflexif: null,
+              reflexif: null, // Masqué en attendant une trace : supprimer cette ligne-ci et décommenter le bloc ci-dessous.
+              /* reflexif: {
+                fait: "J’ai utilisé une radio logicielle (SDR) ADALM-Pluto pour observer des signaux dans le domaine fréquentiel. J’ai comparé le spectre d’un signal réel, qui donne deux raies symétriques (+10 kHz et −10 kHz), à celui d’un signal complexe formé des voies I et Q, qui n’en donne qu’une seule. J’ai aussi vu que le Pluto déplace le spectre autour de sa fréquence porteuse.",
+                pourquoi: "Les transmissions radio modernes (WiFi, 4G, 5G) reposent sur des signaux I/Q : séparer les fréquences positives et négatives double la bande utilisable et permet de coder l’information dans la phase (PSK, QAM).",
+                comment: "En TP de R3.05, avec le Pluto relié à un PC, en relevant la position et le niveau des raies et en les reliant à la formule d’Euler.",
+                difficultes: "", // À rédiger
+                appris: "", // À rédiger
+                autrement: "", // À rédiger
+              } */
               traces: [],
             },
             {
@@ -380,26 +420,29 @@ window.PORTFOLIO = {
               code: "AC22.03",
               titre: "Mettre en place une connexion multi-site via un réseau opérateur",
               reflexif: {
-                fait: "En groupe de 3, nous concevons et sécurisons l’infrastructure réseau d’une entreprise répartie sur deux sites : un siège et une succursale. La maquette est réalisée sur des machines virtuelles.",
+                fait: "En groupe de 3, nous concevons et sécurisons l’infrastructure réseau d’une entreprise répartie sur deux sites : un siège et une succursale. La maquette est réalisée sur des machines virtuelles. En TP, j’ai aussi mis en place le côté opérateur d’une telle liaison : un backbone MPLS qui transporte les VPN de deux clients (BLUE et RED) entre deux sites, en les gardant isolés grâce aux VRF et à MP-BGP.",
                 pourquoi: "Beaucoup d’entreprises ont plusieurs sites qui doivent communiquer de façon fiable et sécurisée. Relier ces sites est typiquement le genre de service qu’un opérateur fournit à ses clients entreprise.",
-                comment: "Dans le cadre d’une SAÉ de 2e année. Après des premiers essais sur Packet Tracer puis sur des VMs en local, nous avons hébergé la maquette sur EVE-NG, dans Google Cloud.",
+                comment: "Dans le cadre de la SAÉ 3.03 : après des premiers essais sur Packet Tracer puis sur des VMs en local, nous avons hébergé la maquette sur EVE-NG, dans Google Cloud. Le TP MPLS (R3.02) a été fait sur GNS3 : OSPF et LDP dans le cœur, une VRF par client avec son Route Distinguisher et sa Route Target, puis des pings et des traceroutes pour vérifier que chaque client joint son autre site mais pas l’autre client.",
                 difficultes: "Trouver une plateforme sur laquelle les 3 membres du groupe pouvaient travailler ensemble, et qui fonctionnait aussi depuis un Mac, a demandé plusieurs essais.",
                 appris: "", // À rédiger
                 autrement: "", // À rédiger
               },
-              traces: [],
+              traces: [
+                { type: "pdf", fichier: "assets/traces/AC22.03_CR_TP2_MPLS_VPN.pdf", categorie: "Compte-rendu TP2 R3.02", titre: "Backbone MPLS et VPN clients (VRF, MP-BGP)" },
+              ],
             },
             {
               code: "AC22.04",
               titre: "Déployer des réseaux d’accès des opérateurs",
-              reflexif: {
-                fait: "En alternance chez Orange comme technicien d’intervention client entreprise, je réalise des installations de fibre optique chez des clients et j’interviens sur les points de mutualisation (PM), notamment pour leur nettoyage.",
+              reflexif: null, // Masqué en attendant une trace : supprimer cette ligne-ci et décommenter le bloc ci-dessous.
+              /* reflexif: {
+                fait: "En alternance chez Orange comme technicien d’intervention client entreprise, je réalise des installations de fibre optique chez des clients : je raccorde le client au réseau, je contrôle le signal avant la mise en service, puis j’installe et je vérifie le routeur. J’interviens aussi sur les points de mutualisation (PM), notamment pour leur nettoyage. En TP de R3.06, j’ai mesuré en photométrie l’atténuation des éléments d’un réseau PON : fibres de plusieurs kilomètres à 1310 et 1550 nm, coupleur 1 vers 8, circulateur et multiplexeur WDM.",
                 pourquoi: "Le déploiement de la fibre optique est au cœur du métier des opérateurs : c’est ce qui permet de raccorder les entreprises au réseau. Le pratiquer sur le terrain complète directement ce que j’apprends en cours sur les réseaux d’accès et la fibre.",
                 comment: "Sur le terrain, depuis septembre 2026, aux côtés de mon tuteur, lui-même technicien d’intervention client entreprise chez Orange.",
                 difficultes: "", // À rédiger
                 appris: "", // À rédiger
                 autrement: "", // À rédiger
-              },
+              } */
               traces: [],
             },
             {
@@ -576,8 +619,18 @@ window.PORTFOLIO = {
             {
               code: "AC23.01",
               titre: "Automatiser l’administration système avec des scripts",
-              reflexif: null,
-              traces: [],
+              reflexif: {
+                fait: "J’ai écrit un script PowerShell qui crée automatiquement des comptes Active Directory à partir d’un fichier CSV (nom, téléphone, mot de passe) : les comptes sont placés dans une OU dédiée, activés, et l’utilisateur doit changer son mot de passe à la première connexion. Sur Linux, j’ai automatisé la sauvegarde d’une base PostgreSQL avec cron : une sauvegarde chaque nuit à 2 h et la suppression des sauvegardes de plus de 7 jours.",
+                pourquoi: "Créer des dizaines de comptes un par un à la souris est long et source d’erreurs, et une sauvegarde qu’il faut penser à lancer à la main finit toujours par être oubliée. Un script fait le travail de la même façon à chaque fois.",
+                comment: "Dans le TP Active Directory, avec PowerShell ISE et le module ActiveDirectory (New-ADUser) ; j’ai comparé la syntaxe avec Python (table de hachage et dictionnaire, boucle foreach et for). Dans le TP2 de R3.10, avec pg_dump, un fichier ~/.pgpass et la crontab.",
+                difficultes: "Dans la crontab, le caractère % doit être échappé, sinon il est lu comme un saut de ligne. Le pg_dump lancé sans mot de passe échouait aussi : il a fallu un fichier ~/.pgpass protégé en chmod 600 pour que cron puisse se connecter seul.",
+                appris: "", // À rédiger
+                autrement: "", // À rédiger
+              },
+              traces: [
+                { type: "pdf", fichier: "assets/traces/AC23.04_CR_TP2_PostgreSQL.pdf", categorie: "Compte-rendu TP2 R3.10", titre: "Sauvegarde automatisée avec cron (partie 4)" },
+                { type: "pdf", fichier: "assets/traces/AC21.03_CR_TP_Active_Directory.pdf", categorie: "Compte-rendu TP", titre: "Création d’utilisateurs depuis un CSV en PowerShell (partie 7)" },
+              ],
             },
             {
               code: "AC23.02",
@@ -602,7 +655,9 @@ window.PORTFOLIO = {
                 appris: "", // À rédiger
                 autrement: "", // À rédiger
               },
-              traces: [],
+              traces: [
+                { type: "pdf", fichier: "assets/traces/AC23.04_CR_TP2_PostgreSQL.pdf", categorie: "Compte-rendu TP2 R3.10", titre: "Sécurisation et supervision d’un service PostgreSQL" },
+              ],
             },
             {
               code: "AC23.05",
@@ -684,14 +739,15 @@ window.PORTFOLIO = {
             {
               code: "AC24.01ROM",
               titre: "Administrer les réseaux d’accès fixes et mobiles",
-              reflexif: {
-                fait: "Lors de mes interventions chez Orange, je participe à des migrations et à des dépannages chez des clients entreprise.",
+              reflexif: null, // Masqué en attendant une trace : supprimer cette ligne-ci et décommenter le bloc ci-dessous.
+              /* reflexif: {
+                fait: "Lors de mes interventions chez Orange, je participe à des migrations et à des dépannages chez des clients entreprise. Pour une migration, par exemple du cuivre vers la fibre, il faut préparer l’intervention, basculer le client en coupant le service le moins longtemps possible, puis vérifier que tout fonctionne comme avant. En dépannage (SAV), le client signale une coupure, une connexion lente ou un équipement qui ne répond plus : je cherche si la panne vient de la liaison, du routeur ou de l’installation du client, puis je rétablis le service. Après chaque intervention, je rédige un compte rendu pour garder l’historique du client et informer les autres équipes.",
                 pourquoi: "Quand l’accès d’un client entreprise tombe, c’est souvent toute son activité qui s’arrête. Savoir diagnostiquer et rétablir rapidement le service est essentiel pour un opérateur.",
                 comment: "En intervention sur le terrain, dans le cadre de mon alternance chez Orange (technicien d’intervention client entreprise) depuis septembre 2026.",
                 difficultes: "", // À rédiger
                 appris: "", // À rédiger
                 autrement: "", // À rédiger
-              },
+              } */
               traces: [],
             },
             {
@@ -703,8 +759,17 @@ window.PORTFOLIO = {
             {
               code: "AC24.03ROM",
               titre: "Décrire/comprendre l’architecture et les offres des opérateurs",
-              reflexif: null,
-              traces: [],
+              reflexif: {
+                fait: "J’ai reproduit sur GNS3 l’architecture d’un réseau d’opérateur qui vend des VPN MPLS à ses clients entreprise : un cœur de réseau (routeurs P) qui commute uniquement des labels, des routeurs de bordure (PE) qui accueillent les clients, et deux clients (BLUE et RED) qui partagent le même cœur sans jamais voir les réseaux l’un de l’autre.",
+                pourquoi: "Le VPN MPLS est une offre classique des opérateurs pour relier les sites d’une entreprise. Comprendre comment elle fonctionne à l’intérieur du réseau aide à comprendre ce qui est vendu au client et ce qu’on installe chez lui.",
+                comment: "En TP2 de R3.02 : OSPF et LDP dans le cœur avec une plage de labels par routeur, une VRF par client sur les PE, puis MP-BGP entre les PE. J’ai suivi le chemin des paquets dans les tables de labels et avec des traceroutes.",
+                difficultes: "", // À rédiger
+                appris: "", // À rédiger
+                autrement: "", // À rédiger
+              },
+              traces: [
+                { type: "pdf", fichier: "assets/traces/AC22.03_CR_TP2_MPLS_VPN.pdf", categorie: "Compte-rendu TP2 R3.02", titre: "Backbone MPLS et VPN clients" },
+              ],
             },
             {
               code: "AC24.04ROM",
@@ -717,7 +782,9 @@ window.PORTFOLIO = {
                 appris: "", // À rédiger
                 autrement: "", // À rédiger
               },
-              traces: [],
+              traces: [
+                { type: "pdf", fichier: "assets/traces/AC24.04_CR_TP1_BGP.pdf", categorie: "Compte-rendu TP1", titre: "Border Gateway Protocol (BGP)" },
+              ],
             },
             {
               code: "AC24.05ROM",
